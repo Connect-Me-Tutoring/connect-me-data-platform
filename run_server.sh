@@ -1,0 +1,1 @@
+bun run backend/src/server.ts

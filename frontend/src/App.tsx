@@ -11,7 +11,7 @@ function App() {
 
     try {
       // const response = await fetch("http://localhost:3000/");
-      const response = await fetch('/api/')
+      const response = await fetch('/api/grade')
       if (!response.ok) {
         console.error("Error", response.statusText);
         throw new Error("Error " + response.statusText)
@@ -25,9 +25,13 @@ function App() {
     }
   };
 
+  const fetchStudentGradeLevels = async () => {
+
+  }
+
   return (
     <>
-      <div>
+      {/* <div>
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
         </a>
@@ -44,7 +48,14 @@ function App() {
       </div>
       <p className="read-the-docs">
         Click on the Vite and React logos to learn more
-      </p>
+      </p> */}
+        <div><button onClick={() => printToConsole()}>Run Fetch Student Grade Levels</button></div>
+        <div><button onClick={() => printToConsole()}>count is {count}</button></div>
+        <div><button onClick={() => printToConsole()}>count is {count}</button></div>
+        <div><button onClick={() => printToConsole()}>count is {count}</button></div>
+        <div><button onClick={() => printToConsole()}>count is {count}</button></div>
+
+
     </>
   );
 }

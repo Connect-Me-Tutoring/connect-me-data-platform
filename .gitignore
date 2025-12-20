@@ -1,3 +1,11 @@
+#env
+venv
+.env
+.env.*
+
+# json
+keys.json
+
 # Logs
 logs
 *.log

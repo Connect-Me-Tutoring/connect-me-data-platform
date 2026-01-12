@@ -29,6 +29,21 @@ function App() {
 
   }
 
+  const processSubjectsOfInterest = async () => {
+    try {
+
+      const response = await fetch('/api/subjects-of-interest')
+      if (!response.ok) throw new Error("Error processing subjects of interest " + response.statusText)
+      const data = await response.json()
+      console.log(data.subjectsOfInterest)
+
+    } catch (error) {
+      console.error("Unable to process subjects of interest", error)
+    }
+  }
+
+
+
   return (
     <>
       {/* <div>
@@ -49,11 +64,15 @@ function App() {
       <p className="read-the-docs">
         Click on the Vite and React logos to learn more
       </p> */}
-        <div><button onClick={() => printToConsole()}>Run Fetch Student Grade Levels</button></div>
+        {/* <div><button onClick={() => printToConsole()}>Run Fetch Student Grade Levels</button></div>
         <div><button onClick={() => printToConsole()}>count is {count}</button></div>
         <div><button onClick={() => printToConsole()}>count is {count}</button></div>
         <div><button onClick={() => printToConsole()}>count is {count}</button></div>
-        <div><button onClick={() => printToConsole()}>count is {count}</button></div>
+        <div><button onClick={() => printToConsole()}>count is {count}</button></div> */}
+
+        <div>
+          <button onClick={() => processSubjectsOfInterest()}>Process Subjects of Interest from Students</button>
+        </div>
 
 
     </>

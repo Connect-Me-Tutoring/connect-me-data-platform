@@ -42,6 +42,19 @@ function App() {
     }
   }
 
+  const processSchoolDistributions = async () => {
+    try {
+
+      const response = await fetch('/api/school-distributions')
+      if (!response.ok) throw new Error("Error processing school distributions " + response.statusText)
+      const data = await response.json()
+      console.log(data.MiamiSchools)
+
+    } catch (error) {
+      console.error("Unable to process school distributions", error)
+    }
+  }
+
 
 
   return (
@@ -72,6 +85,7 @@ function App() {
 
         <div>
           <button onClick={() => processSubjectsOfInterest()}>Process Subjects of Interest from Students</button>
+          <button onClick={() => processSchoolDistributions()}>Process School Distributions from Students</button>
         </div>
 
 

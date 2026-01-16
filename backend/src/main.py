@@ -15,3 +15,7 @@ async def root():
 @app.get("/subjects-of-interest")
 async def processSubjectsOfInterest():
     return {"subjectsOfInterest" : "Math"}
+
+@app.get("/school-distributions")
+async def processSchoolDistributions():
+    return {"MiamiSchools" : 1}

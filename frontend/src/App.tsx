@@ -41,6 +41,19 @@ function App() {
       console.error("Unable to process subjects of interest", error)
     }
   }
+  const processNumberOfTutorApplicationsOverTime = async () => {
+  try {
+
+    const response = await fetch('/api/number-of-tutor-applications-over-time')
+    if (!response.ok) throw new Error("Error processing number of tutor applications over time " + response.statusText)
+    const data = await response.json()
+    console.log(data.numberOfTutorApplicationsOverTime)
+
+  } catch (error) {
+    console.error("Unable to process number of tutor applications over time", error)
+  }
+}
+
 
 
 
@@ -72,6 +85,9 @@ function App() {
 
         <div>
           <button onClick={() => processSubjectsOfInterest()}>Process Subjects of Interest from Students</button>
+        </div>
+        <div>
+          <button onClick={() => processNumberOfTutorApplicationsOverTime()}> Number of Tutor Applications Over Time </button>
         </div>
 
 

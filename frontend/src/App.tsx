@@ -6,6 +6,10 @@ import "./App.css";
 function App() {
   const [count, setCount] = useState(0);
 
+  const processSubjectsOfInterest = async () => {
+    
+  }
+
   const printToConsole = async () => {
     console.log("Printing");
 
@@ -29,6 +33,24 @@ function App() {
 
   }
 
+  const fetchNumStudentApps = async () => {
+    console.log("Fetching number of student applications");
+
+    try {
+      const response = await fetch('/api/num-student-apps');
+      if (!response.ok) {
+        console.error("Error", response.statusText);
+        throw new Error("Error " + response.statusText)
+      }
+
+      const data = await response.json();
+
+      console.log(data.message);
+    } catch (error) {
+      console.error("Error", error);
+    }
+  }
+
   return (
     <>
       {/* <div>
@@ -49,6 +71,7 @@ function App() {
       <p className="read-the-docs">
         Click on the Vite and React logos to learn more
       </p> */}
+        <div><button onClick={() => fetchNumStudentApps()}>Number of student applications</button></div>
         <div><button onClick={() => printToConsole()}>Run Fetch Student Grade Levels</button></div>
         <div><button onClick={() => printToConsole()}>count is {count}</button></div>
         <div><button onClick={() => printToConsole()}>count is {count}</button></div>
